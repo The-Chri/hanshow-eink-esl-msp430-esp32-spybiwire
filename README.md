@@ -8,8 +8,6 @@ There is **no TI LaunchPad / MSP-FET**. An **ESP32-S3 Super Mini** bit-bangs TI'
 
 **Keywords:** Hanshow ESL hack, electronic shelf label reuse, e-paper price tag custom firmware, MSP430 Spy-Bi-Wire ESP32, program MSP430 without LaunchPad, SBW bit-bang ESP32-S3, MSP430G2755 flash dump, SLAU320 Replicator430 port, IL3895 / SSD1608 2.13" e-ink.
 
-![ESP32-S3 mounted on the tag](images/esp32s3_mounted.jpg)
-
 ---
 
 ## What works
@@ -92,7 +90,7 @@ Init sequence:
 
 To draw, send `4E 00`, `4F 00`, then `24` followed by 4000 bytes. To refresh, send `22 C7` and then `20`, and wait for BUSY. Deep sleep is `10 01`.
 
-**Image format:** 250 RAM rows × 16 bytes. Landscape column `c` maps to RAM row `y` through `c = 249 − y`. Each byte holds 8 of the 122 rows, MSB first. **Bit 1 = black.** Get this wrong and you see the first result in [`images/first_test_mirrored.jpg`](images/first_test_mirrored.jpg): inverted and mirrored.
+**Image format:** 250 RAM rows × 16 bytes. Landscape column `c` maps to RAM row `y` through `c = 249 − y`. Each byte holds 8 of the 122 rows, MSB first. **Bit 1 = black.** Get this wrong and the image comes out inverted and mirrored, which is exactly what my first test did.
 
 ## How the final system works
 
